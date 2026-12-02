@@ -11,7 +11,7 @@
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="appFavicon" rel="icon" type="image/png" href="" />
   <link id="webManifest" rel="manifest" href="" />
-  <title>Our Weekly Table — Shared Meal Planner</title>
+  <title>Our Weekly Table — Weekly Meal Planner</title>
 
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,12 +89,11 @@
   <!-- Main App Container -->
   <div class="max-w-xl mx-auto px-4 pt-4 sm:pt-7">
 
-    <!-- Compact Top Bar: Opens straight to the planner with Edit & Share Icon buttons -->
+    <!-- Compact Top Bar: Title + Edit Meals Toggle -->
     <header class="bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-bubble border border-stone-200/70 mb-4 sticky top-3 z-30">
-      <div class="flex items-center justify-between gap-2.5">
+      <div class="flex items-center justify-between gap-3">
         <!-- App Icon + Title -->
         <div class="flex items-center gap-3 min-w-0">
-          <!-- Custom SVG Food-Bowl & Calendar App Icon -->
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#E0634E] via-[#EC7A5C] to-[#F59E0B] flex items-center justify-center shadow-sm shrink-0 text-white">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 11h16a1 1 0 0 1 1 1v.5a7.5 7.5 0 0 1-15 0V12a1 1 0 0 1 1-1Z"/>
@@ -105,36 +104,23 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-800 tracking-tight truncate leading-tight">
+            <h1 class="font-display font-extrabold text-lg sm:text-xl text-slate-800 tracking-tight truncate leading-tight">
               Our Weekly Table
             </h1>
-            <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 mt-0.5">
-              <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span id="syncLabelText">Syncing household...</span>
-            </div>
+            <p class="text-[11px] font-medium text-slate-500 mt-0.5">
+              Tap a day to view meals
+            </p>
           </div>
         </div>
 
-        <!-- Right Controls: Subtle Share/App Icon Helper + Prominent Edit Button -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="householdBtn" type="button" title="Share App & Add to Home Screen" class="px-3 py-2.5 rounded-2xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-slate-700 flex items-center gap-1.5 transition-colors active:scale-95">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-              <polyline points="16 6 12 2 8 6"/>
-              <line x1="12" x2="12" y1="2" y2="15"/>
-            </svg>
-            <span class="hidden sm:inline">Share App</span>
-          </button>
-
-          <!-- Prominent Edit Toggle Button -->
-          <button id="editToggleBtn" type="button" class="px-4 py-2.5 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all duration-200 shadow-sm active:scale-95 bg-slate-900 text-white hover:bg-slate-800">
-            <svg id="editIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-              <path d="m15 5 4 4"/>
-            </svg>
-            <span id="editBtnText">Edit</span>
-          </button>
-        </div>
+        <!-- Prominent Edit Meals Toggle Button -->
+        <button id="editToggleBtn" type="button" class="px-4 py-2.5 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all duration-200 shadow-sm active:scale-95 shrink-0 bg-slate-900 text-white hover:bg-slate-800">
+          <svg id="editIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+            <path d="m15 5 4 4"/>
+          </svg>
+          <span id="editBtnText">Edit Meals</span>
+        </button>
       </div>
 
       <!-- Subtle Edit Mode Banner when active -->
@@ -162,7 +148,7 @@
   <!-- MODAL 1: ADD / EDIT MEAL MODAL                            -->
   <!-- ========================================================= -->
   <div id="mealEditorModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-in">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
@@ -181,21 +167,27 @@
         <input type="hidden" id="editDayKey" />
         <input type="hidden" id="editMealId" />
 
+        <!-- Auto-Fill from Recipe Link -->
+        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="recipeSourceUrlInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Auto-Fill from Recipe Link (Optional)</label>
+            <span id="recipeFetchStatus" class="text-[11px] font-medium text-slate-500"></span>
+          </div>
+          <div class="flex gap-2">
+            <input id="recipeSourceUrlInput" type="url" placeholder="https://example.com/recipe..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-slate-800 focus:outline-none text-xs text-slate-800 placeholder:text-slate-400" />
+            <button id="fetchRecipeLinkBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 text-white text-xs font-bold shrink-0 transition-colors active:scale-95">
+              Fetch Link
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-snug">
+            Pastes and fills title, photo, ingredients, and steps automatically. If a site blocks automatic fetch, you can still fill in details or open the saved link later.
+          </p>
+        </div>
+
         <!-- Meal Name -->
         <div>
           <label for="mealNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Meal Name *</label>
           <input id="mealNameInput" type="text" required placeholder="e.g., Garlic Butter Salmon & Asparagus" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-slate-800 focus:outline-none text-slate-800 font-medium placeholder:text-slate-400" />
-        </div>
-
-        <!-- Added By (Husband / Wife / Both) -->
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Added By</label>
-          <div class="flex gap-2">
-            <button type="button" data-author="Husband" class="author-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50">👨 Husband</button>
-            <button type="button" data-author="Wife" class="author-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50">👩 Wife</button>
-            <button type="button" data-author="Both" class="author-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold border-2 border-slate-900 bg-slate-900 text-white">❤️ Both</button>
-          </div>
-          <input type="hidden" id="mealAuthorInput" value="Both" />
         </div>
 
         <!-- Meal Photo Upload or URL -->
@@ -238,7 +230,7 @@
           <button type="button" id="cancelEditorBtn" class="flex-1 py-3 rounded-2xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
             Cancel
           </button>
-          <button type="submit" class="flex-2 w-2/3 py-3 rounded-2xl font-semibold text-sm bg-slate-900 hover:bg-slate-800 text-white shadow-md transition-all active:scale-98">
+          <button type="submit" class="w-2/3 py-3 rounded-2xl font-semibold text-sm bg-slate-900 hover:bg-slate-800 text-white shadow-md transition-all active:scale-98">
             Save Meal
           </button>
         </div>
@@ -265,10 +257,7 @@
       <div class="p-6 overflow-y-auto space-y-5">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="recipeDayTag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Sunday</span>
-              <span id="recipeAuthorTag" class="text-xs font-medium text-slate-500">Added by Both</span>
-            </div>
+            <span id="recipeDayTag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Sunday</span>
             <h2 id="recipeModalTitle" class="font-display font-extrabold text-2xl text-slate-900 mt-2">Meal Name</h2>
           </div>
           <button id="closeRecipeInlineBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 shrink-0">
@@ -286,12 +275,20 @@
           <p id="recipeIngredientsText" class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">No ingredients listed yet.</p>
         </div>
 
-        <!-- Instructions Section -->
+        <!-- Recipe Instructions Section -->
         <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200/70">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
             <span>👩‍🍳</span> Recipe Instructions
           </h3>
           <p id="recipeInstructionsText" class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">No instructions added yet.</p>
+        </div>
+
+        <!-- Optional Saved Source Link -->
+        <div id="recipeSourceLinkRow" class="hidden bg-stone-50 rounded-2xl px-4 py-3 border border-stone-200/70 flex items-center justify-between gap-3">
+          <span class="text-xs font-semibold text-slate-500 shrink-0">Source Link</span>
+          <a id="recipeSourceLinkAnchor" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-700 hover:underline truncate">
+            Open Original Recipe
+          </a>
         </div>
 
         <div class="flex gap-3 pt-1">
@@ -306,449 +303,205 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 3: SHARE / HOUSEHOLD SYNC ROOM MODAL                -->
-  <!-- ========================================================= -->
-  <div id="householdModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/55 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-display font-bold text-xl text-slate-900">Share & Home Screen Icon</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Both phones stay synced in real time and open straight to your meals.</p>
-        </div>
-        <button id="closeHouseholdBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- 1-Tap Copy Invite Link -->
-      <div class="bg-orange-50/80 border border-orange-200/80 rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-orange-800">Household Sync</span>
-          <span id="roomSyncStatusText" class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Live Sync Active</span>
-        </div>
-        <button id="copyInviteLinkBtn" type="button" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-          </svg>
-          <span>Copy Synced Link to Send to Wife</span>
-        </button>
-
-        <details class="pt-1">
-          <summary class="text-[11px] font-semibold text-orange-800/80 cursor-pointer select-none">Advanced: Household Room Code (<span id="currentRoomLabel">OUR-KITCHEN</span>)</summary>
-          <div class="flex items-center gap-2 mt-2">
-            <input id="roomCodeInput" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white border border-orange-200 font-display font-bold text-slate-800 uppercase tracking-wider text-xs focus:outline-none focus:border-orange-500" placeholder="OUR-KITCHEN" />
-            <button id="switchRoomBtn" type="button" class="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition-colors">
-              Switch
-            </button>
-          </div>
-        </details>
-      </div>
-
-      <!-- Phone Home Screen App Icon Setup -->
-      <div class="bg-slate-50 rounded-2xl p-4 space-y-2.5 border border-slate-200/70">
-        <div class="flex items-center gap-3">
-          <img id="previewAppIconImg" src="" alt="App Icon" class="w-12 h-12 rounded-2xl shadow-sm border border-slate-200 shrink-0" />
-          <div>
-            <h3 class="text-xs font-bold text-slate-800">Save as a Simple App Icon</h3>
-            <p class="text-[11px] text-slate-500 leading-snug mt-0.5">Opens full-screen straight to Sunday–Saturday without browser bars.</p>
-          </div>
-        </div>
-        <ol class="text-xs text-slate-600 space-y-1 pl-4 list-decimal leading-relaxed pt-1">
-          <li>Open your synced link in <strong>Safari</strong> (iPhone) or <strong>Chrome</strong> (Android).</li>
-          <li>Tap the <strong>Share</strong> icon <span class="inline-block px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[11px] font-semibold">⎋</span> at the bottom of Safari (or <strong>⋮</strong> menu in Chrome).</li>
-          <li>Tap <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase + App Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <!-- App Logic -->
+  <script>
     // =========================================================
-    // 1. DAY CONFIGURATION (Sunday -> Saturday, distinct colors)
+    // 1. DAY CONFIGURATION (SUNDAY -> SATURDAY, DISTINCT COLORS)
     // =========================================================
     const DAYS_CONFIG = [
       {
         key: 'sunday',
         name: 'Sunday',
-        // Warm Coral / Terracotta
-        bgGradient: 'from-[#E0634E] to-[#EC7B67]',
-        borderColor: 'border-[#E0634E]/30',
-        softBg: 'bg-[#FFF5F3]',
-        accentBtn: 'bg-[#E0634E] hover:bg-[#CC533E] text-white',
-        emoji: '☀️'
+        gradient: 'from-[#E0634E] to-[#C84B36]',
+        badgeBg: 'bg-orange-100 text-orange-800',
+        borderTint: 'border-orange-200/80',
+        accentBtn: 'bg-[#E0634E] hover:bg-[#C84B36] text-white'
       },
       {
         key: 'monday',
         name: 'Monday',
-        // Deep Ocean Blue
-        bgGradient: 'from-[#1D5B9E] to-[#2B73C2]',
-        borderColor: 'border-[#1D5B9E]/30',
-        softBg: 'bg-[#F2F7FD]',
-        accentBtn: 'bg-[#1D5B9E] hover:bg-[#16487E] text-white',
-        emoji: '🌊'
+        gradient: 'from-[#2B6CB0] to-[#1E4E8C]',
+        badgeBg: 'bg-blue-100 text-blue-800',
+        borderTint: 'border-blue-200/80',
+        accentBtn: 'bg-[#2B6CB0] hover:bg-[#1E4E8C] text-white'
       },
       {
         key: 'tuesday',
         name: 'Tuesday',
-        // Emerald / Sage Green
-        bgGradient: 'from-[#2A8565] to-[#3A9E7B]',
-        borderColor: 'border-[#2A8565]/30',
-        softBg: 'bg-[#F1F9F6]',
-        accentBtn: 'bg-[#2A8565] hover:bg-[#216B51] text-white',
-        emoji: '🌿'
+        gradient: 'from-[#2F855A] to-[#226644]',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        borderTint: 'border-emerald-200/80',
+        accentBtn: 'bg-[#2F855A] hover:bg-[#226644] text-white'
       },
       {
         key: 'wednesday',
         name: 'Wednesday',
-        // Rich Plum / Violet
-        bgGradient: 'from-[#6D469B] to-[#835AB5]',
-        borderColor: 'border-[#6D469B]/30',
-        softBg: 'bg-[#F7F3FC]',
-        accentBtn: 'bg-[#6D469B] hover:bg-[#58377F] text-white',
-        emoji: '🍇'
+        gradient: 'from-[#7B4B94] to-[#5E3573]',
+        badgeBg: 'bg-purple-100 text-purple-800',
+        borderTint: 'border-purple-200/80',
+        accentBtn: 'bg-[#7B4B94] hover:bg-[#5E3573] text-white'
       },
       {
         key: 'thursday',
         name: 'Thursday',
-        // Warm Amber / Golden Ochre
-        bgGradient: 'from-[#C98218] to-[#DF992B]',
-        borderColor: 'border-[#C98218]/30',
-        softBg: 'bg-[#FDF8EE]',
-        accentBtn: 'bg-[#C98218] hover:bg-[#AD6E12] text-white',
-        emoji: '🍋'
+        gradient: 'from-[#D97706] to-[#B45309]',
+        badgeBg: 'bg-amber-100 text-amber-800',
+        borderTint: 'border-amber-200/80',
+        accentBtn: 'bg-[#D97706] hover:bg-[#B45309] text-white'
       },
       {
         key: 'friday',
         name: 'Friday',
-        // Teal / Turquoise
-        bgGradient: 'from-[#13848C] to-[#209EA7]',
-        borderColor: 'border-[#13848C]/30',
-        softBg: 'bg-[#F0FAFA]',
-        accentBtn: 'bg-[#13848C] hover:bg-[#0E6A70] text-white',
-        emoji: '✨'
+        gradient: 'from-[#0D9488] to-[#0F766E]',
+        badgeBg: 'bg-teal-100 text-teal-800',
+        borderTint: 'border-teal-200/80',
+        accentBtn: 'bg-[#0D9488] hover:bg-[#0F766E] text-white'
       },
       {
         key: 'saturday',
         name: 'Saturday',
-        // Berry / Rose Crimson
-        bgGradient: 'from-[#B83B64] to-[#D1507B]',
-        borderColor: 'border-[#B83B64]/30',
-        softBg: 'bg-[#FDF2F6]',
-        accentBtn: 'bg-[#B83B64] hover:bg-[#992E52] text-white',
-        emoji: '🌸'
+        gradient: 'from-[#BE185D] to-[#9D174D]',
+        badgeBg: 'bg-pink-100 text-pink-800',
+        borderTint: 'border-pink-200/80',
+        accentBtn: 'bg-[#BE185D] hover:bg-[#9D174D] text-white'
       }
     ];
 
-    // Pre-populated sample meals so the app looks inviting immediately
-    const SAMPLE_WEEK_DATA = {
-      sunday: [
-        {
-          id: 'sample-sun-1',
-          name: 'Blueberry Ricotta Pancakes',
-          author: 'Wife',
-          photo: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=600&q=80',
-          ingredients: '• 1 ½ cups flour\n• 1 cup whole milk ricotta\n• 2 eggs, separated\n• 1 cup fresh blueberries\n• Maple syrup & butter',
-          instructions: '1. Whisk batter gently, folding in whipped egg whites.\n2. Cook on a buttered griddle until golden bubbles appear.\n3. Top with warm blueberries and pure maple syrup.'
-        },
-        {
-          id: 'sample-sun-2',
-          name: 'Herb-Roasted Chicken & Root Veggies',
-          author: 'Husband',
-          photo: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80',
-          ingredients: '• 4 bone-in chicken thighs\n• Baby potatoes, carrots, red onion\n• Fresh rosemary, thyme, garlic\n• Olive oil, salt & cracked pepper',
-          instructions: '1. Toss veggies with olive oil and herbs on a sheet pan.\n2. Nestle seasoned chicken thighs on top.\n3. Roast at 425°F for 40 minutes until crispy.'
-        }
-      ],
-      monday: [
-        {
-          id: 'sample-mon-1',
-          name: 'Garlic Butter Salmon & Asparagus',
-          author: 'Both',
-          photo: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80',
-          ingredients: '• 2 salmon fillets\n• 1 bunch trimmed asparagus\n• 3 cloves minced garlic\n• 2 tbsp butter & fresh lemon juice',
-          instructions: '1. Sear salmon 4 minutes skin-side down, flip and baste with garlic butter.\n2. Sauté asparagus in the same pan until tender-crisp.'
-        }
-      ],
-      tuesday: [
-        {
-          id: 'sample-tue-1',
-          name: 'Street-Style Carne Asada Tacos',
-          author: 'Husband',
-          photo: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80',
-          ingredients: '• Flank steak, lime juice, cumin, garlic\n• Warm corn tortillas\n• Fresh cilantro, diced white onion, avocado\n• Salsa verde',
-          instructions: '1. Marinate steak 30 mins in lime, garlic, and cumin.\n2. Sear on high heat, rest 5 mins, and slice thinly against the grain.\n3. Serve in warm tortillas with cilantro and onion.'
-        }
-      ],
-      wednesday: [],
-      thursday: [
-        {
-          id: 'sample-thu-1',
-          name: 'Creamy Tuscan Sun-Dried Tomato Pasta',
-          author: 'Wife',
-          photo: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80',
-          ingredients: '• 12 oz rigatoni or penne\n• ½ cup sun-dried tomatoes\n• 2 cups baby spinach\n• ½ cup heavy cream & grated parmesan',
-          instructions: '1. Boil pasta until al dente.\n2. Simmer garlic, sun-dried tomatoes, and cream; stir in parmesan and spinach until wilted.\n3. Toss pasta in sauce and serve.'
-        }
-      ],
-      friday: [],
-      saturday: []
-    };
+    const STORAGE_KEY = 'our_weekly_table_meals_v3';
 
-    // =========================================================
-    // 2. APPLICATION STATE & FIREBASE SETUP
-    // =========================================================
-    let state = {
-      editMode: false,
-      openDays: {}, // Starts cleanly folded so all 7 day bubbles are visible at a glance
-      mealsByDay: JSON.parse(JSON.stringify(SAMPLE_WEEK_DATA)),
-      roomCode: 'OUR-KITCHEN',
-      activeRecipe: null,
-      uploadedPhotoDataUrl: ''
-    };
+    function createEmptyWeek() {
+      return {
+        sunday: [],
+        monday: [],
+        tuesday: [],
+        wednesday: [],
+        thursday: [],
+        friday: [],
+        saturday: []
+      };
+    }
 
-    // Check URL query, hash, or saved household preference so home-screen icon always remembers the synced room
-    const urlParams = new URLSearchParams(window.location.search);
-    const hashRoom = window.location.hash.replace('#', '').trim();
-    const savedRoom = (() => {
-      try { return window.name && window.name.startsWith('ROOM:') ? window.name.slice(5) : ''; } catch (_) { return ''; }
-    })();
-    const initialRoom = (urlParams.get('room') || hashRoom || savedRoom || 'OUR-KITCHEN').toUpperCase().replace(/[^A-Z0-9-_]/g, '');
-    if (initialRoom) {
-      state.roomCode = initialRoom;
-      if (!window.location.hash) {
-        try { window.history.replaceState(null, '', `${window.location.pathname}?room=${encodeURIComponent(initialRoom)}`); } catch (_) {}
+    function loadMealsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = createEmptyWeek();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        const normalized = createEmptyWeek();
+        DAYS_CONFIG.forEach(({ key }) => {
+          normalized[key] = Array.isArray(parsed[key]) ? parsed[key] : [];
+        });
+        return normalized;
+      } catch (err) {
+        console.warn('Could not read localStorage:', err);
+        return createEmptyWeek();
       }
     }
 
-    // Generate crisp high-res PNG Apple Touch Icon, Favicon, and Standalone Web App Manifest
+    function saveMealsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.mealsByDay));
+      } catch (err) {
+        console.error('Failed to save meals to localStorage:', err);
+        showToast('Storage full — try a smaller photo');
+      }
+    }
+
+    const state = {
+      mealsByDay: loadMealsFromStorage(),
+      openDays: {},
+      editMode: false,
+      uploadedPhotoDataUrl: '',
+      activeRecipe: null
+    };
+
+    // =========================================================
+    // 2. HOME SCREEN APPLE TOUCH ICON, FAVICON & WEB MANIFEST
+    // =========================================================
     function setupAppIconAndManifest() {
       try {
-        const size = 512;
         const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
+        canvas.width = 512;
+        canvas.height = 512;
         const ctx = canvas.getContext('2d');
 
-        // Warm Coral-to-Amber gradient background
-        const grad = ctx.createLinearGradient(0, 0, size, size);
+        // Warm gradient background
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
         grad.addColorStop(0, '#E0634E');
         grad.addColorStop(0.55, '#EC7A5C');
         grad.addColorStop(1, '#F59E0B');
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
+        ctx.fillRect(0, 0, 512, 512);
 
-        // Soft circular glow behind bowl
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+        // Soft inner glow circle
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
         ctx.beginPath();
-        ctx.arc(size / 2, size / 2 + 12, 175, 0, Math.PI * 2);
+        ctx.arc(256, 256, 195, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp white food bowl + steam icon
+        // Crisp white bowl & steam lines
         ctx.strokeStyle = '#FFFFFF';
         ctx.fillStyle = '#FFFFFF';
+        ctx.lineWidth = 24;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        // Bowl body
+        // Bowl rim & body
         ctx.beginPath();
-        ctx.moveTo(126, 250);
-        ctx.lineTo(386, 250);
-        ctx.bezierCurveTo(386, 345, 326, 385, 256, 385);
-        ctx.bezierCurveTo(186, 385, 126, 345, 126, 250);
+        ctx.moveTo(116, 254);
+        ctx.lineTo(396, 254);
+        ctx.arc(256, 254, 140, 0, Math.PI, false);
         ctx.closePath();
         ctx.fill();
 
-        // Bowl base foot
-        ctx.lineWidth = 22;
+        // Bowl base
         ctx.beginPath();
-        ctx.moveTo(196, 408);
-        ctx.lineTo(316, 408);
+        ctx.moveTo(192, 418);
+        ctx.lineTo(320, 418);
         ctx.stroke();
 
-        // Three gentle steam wisps above the bowl
-        ctx.lineWidth = 18;
-        [192, 256, 320].forEach((x, idx) => {
-          const topY = idx === 1 ? 128 : 144;
+        // Three rising steam wisps
+        [188, 256, 324].forEach((x, i) => {
+          const topY = i === 1 ? 124 : 142;
           ctx.beginPath();
-          ctx.moveTo(x, 206);
-          ctx.bezierCurveTo(x - 14, 184, x + 14, 166, x, topY);
+          ctx.moveTo(x, 212);
+          ctx.quadraticCurveTo(x - 14, (212 + topY) / 2, x + 6, topY);
           ctx.stroke();
         });
 
-        const iconPngDataUrl = canvas.toDataURL('image/png');
-        const appleIconEl = document.getElementById('appleTouchIcon');
-        const faviconEl = document.getElementById('appFavicon');
-        const previewImgEl = document.getElementById('previewAppIconImg');
-        if (appleIconEl) appleIconEl.href = iconPngDataUrl;
-        if (faviconEl) faviconEl.href = iconPngDataUrl;
-        if (previewImgEl) previewImgEl.src = iconPngDataUrl;
+        const iconDataUrl = canvas.toDataURL('image/png');
+        document.getElementById('appleTouchIcon').href = iconDataUrl;
+        document.getElementById('appFavicon').href = iconDataUrl;
 
-        // Dynamic standalone Web App Manifest so launching from Home Screen opens full-screen straight to meals
-        const startUrl = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(state.roomCode)}`;
-        const manifest = {
+        const manifestObj = {
           name: 'Our Weekly Table',
           short_name: 'Our Meals',
-          description: 'Shared weekly meal planner from Sunday to Saturday',
-          start_url: startUrl,
+          start_url: window.location.href,
           display: 'standalone',
-          orientation: 'portrait',
           background_color: '#F7F6F2',
           theme_color: '#E0634E',
           icons: [
             {
-              src: iconPngDataUrl,
+              src: iconDataUrl,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any maskable'
             }
           ]
         };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestEl = document.getElementById('webManifest');
-        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        document.getElementById('webManifest').href = URL.createObjectURL(manifestBlob);
       } catch (err) {
-        console.warn('Could not build dynamic app icon/manifest:', err);
-      }
-    }
-
-    // Firebase variables
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeRoom = null;
-    let isFirebaseReady = false;
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'shared-weekly-meal-planner';
-
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          setSyncStatus('offline');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        // Rule 3: Auth before queries
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        currentUser = auth.currentUser;
-        isFirebaseReady = true;
-        subscribeToHouseholdRoom(state.roomCode);
-      } catch (err) {
-        console.error('Firebase initialization error:', err);
-        setSyncStatus('offline');
-      }
-    }
-
-    function setSyncStatus(status) {
-      const dot = document.getElementById('syncDot');
-      const labelText = document.getElementById('syncLabelText');
-      const statusText = document.getElementById('roomSyncStatusText');
-      if (status === 'synced') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        if (labelText) labelText.textContent = 'Synced for Both';
-        statusText.textContent = 'Live Sync Active';
-        statusText.className = 'text-xs font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full';
-      } else if (status === 'syncing') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        if (labelText) labelText.textContent = 'Syncing...';
-        statusText.textContent = 'Syncing...';
-        statusText.className = 'text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-        if (labelText) labelText.textContent = 'Ready';
-        statusText.textContent = 'Local Session';
-        statusText.className = 'text-xs font-semibold text-slate-600 bg-slate-200 px-2 py-0.5 rounded-full';
-      }
-    }
-
-    // Rule 1: Strict Firestore path /artifacts/{appId}/public/data/households/{roomCode}
-    function subscribeToHouseholdRoom(roomCode) {
-      document.getElementById('currentRoomLabel').textContent = roomCode;
-      document.getElementById('roomCodeInput').value = roomCode;
-
-      if (!isFirebaseReady || !db || !currentUser) return;
-
-      if (unsubscribeRoom) {
-        unsubscribeRoom();
-      }
-
-      setSyncStatus('syncing');
-      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'households', roomCode);
-
-      unsubscribeRoom = onSnapshot(
-        roomRef,
-        async (snapshot) => {
-          if (snapshot.exists()) {
-            const data = snapshot.data();
-            if (data && data.mealsByDay) {
-              state.mealsByDay = normalizeWeekData(data.mealsByDay);
-              renderDays();
-            }
-            setSyncStatus('synced');
-          } else {
-            // Seed initial sample menu for new household room
-            try {
-              await setDoc(roomRef, {
-                mealsByDay: state.mealsByDay,
-                updatedAt: Date.now()
-              });
-              setSyncStatus('synced');
-            } catch (writeErr) {
-              console.error('Error seeding room:', writeErr);
-              setSyncStatus('offline');
-            }
-          }
-        },
-        (error) => {
-          console.error('Firestore snapshot error:', error);
-          setSyncStatus('offline');
-        }
-      );
-    }
-
-    function normalizeWeekData(raw) {
-      const normalized = {};
-      for (const d of DAYS_CONFIG) {
-        normalized[d.key] = Array.isArray(raw[d.key]) ? raw[d.key] : [];
-      }
-      return normalized;
-    }
-
-    async function persistMealsToCloud() {
-      if (!isFirebaseReady || !db || !currentUser) return;
-      try {
-        setSyncStatus('syncing');
-        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'households', state.roomCode);
-        await setDoc(roomRef, {
-          mealsByDay: state.mealsByDay,
-          updatedAt: Date.now()
-        }, { merge: true });
-        setSyncStatus('synced');
-      } catch (err) {
-        console.error('Failed to save to Firestore:', err);
-        showToast('Could not sync to cloud — check connection');
-        setSyncStatus('offline');
+        console.warn('App icon setup skipped:', err);
       }
     }
 
     // =========================================================
-    // 3. UI RENDERING (SUNDAY -> SATURDAY BUBBLES & DROPDOWNS)
+    // 3. RENDER DAYS (SUNDAY -> SATURDAY) & EXPANDABLE BUBBLES
     // =========================================================
     const daysContainer = document.getElementById('daysContainer');
 
@@ -758,43 +511,23 @@
       DAYS_CONFIG.forEach((day) => {
         const meals = state.mealsByDay[day.key] || [];
         const isOpen = !!state.openDays[day.key];
+        const countLabel = meals.length === 1 ? '1 meal' : `${meals.length} meals`;
 
-        // Outer wrapper maintains clean spacing between Sunday, Monday, etc.
-        const dayWrapper = document.createElement('section');
-        dayWrapper.className = 'transition-all duration-300';
+        const section = document.createElement('section');
+        section.className = 'w-full';
 
-        // 1. Main Rectangular Bubble with Generously Rounded Edges
+        // Day Rectangular Rounded Bubble Header
         const headerBtn = document.createElement('button');
         headerBtn.type = 'button';
-        headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        headerBtn.className = `w-full text-left rounded-[22px] bg-gradient-to-r ${day.bgGradient} text-white px-5 py-4 sm:px-6 sm:py-5 shadow-bubble hover:shadow-bubble-hover transition-all duration-200 active:scale-[0.99] flex items-center justify-between gap-4 relative overflow-hidden`;
-
-        const countBadgeText = meals.length === 0
-          ? 'No meals yet'
-          : `${meals.length} ${meals.length === 1 ? 'meal' : 'meals'}`;
-
+        headerBtn.setAttribute('aria-expanded', String(isOpen));
+        headerBtn.className = `w-full text-left rounded-3xl px-5 py-4 sm:px-6 sm:py-5 bg-gradient-to-r ${day.gradient} text-white shadow-bubble hover:shadow-bubble-hover transition-all duration-200 flex items-center justify-between gap-3 active:scale-[0.99]`;
         headerBtn.innerHTML = `
-          <div class="flex items-center gap-3.5 min-w-0">
-            <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-xl shrink-0 shadow-inner">
-              ${day.emoji}
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">${day.name}</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white/95">
+              ${countLabel}
             </span>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2.5">
-                <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight leading-none">
-                  ${day.name}
-                </h2>
-                <span class="text-xs font-semibold bg-black/15 px-2.5 py-1 rounded-full backdrop-blur-xs">
-                  ${countBadgeText}
-                </span>
-              </div>
-              ${meals.length > 0 ? `
-                <p class="text-white/90 text-xs sm:text-sm font-medium mt-1 truncate">
-                  ${escapeHtml(meals.map(m => m.name).join(' • '))}
-                </p>
-              ` : ''}
-            </div>
           </div>
-
           <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 chevron-icon ${isOpen ? 'rotated' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="m6 9 6 6 6-6"/>
@@ -802,149 +535,131 @@
           </div>
         `;
 
-        // Toggle dropdown open/close on click
         headerBtn.addEventListener('click', () => {
           state.openDays[day.key] = !state.openDays[day.key];
           renderDays();
         });
 
-        dayWrapper.appendChild(headerBtn);
-
-        // 2. Smooth Expandable Dropdown Panel Underneath the Day Bubble
-        const dropdownOuter = document.createElement('div');
-        dropdownOuter.className = `day-dropdown ${isOpen ? 'open' : ''}`;
+        // Dropdown Drawer Underneath Day Bubble
+        const dropdown = document.createElement('div');
+        dropdown.className = `day-dropdown ${isOpen ? 'open' : ''}`;
 
         const dropdownInner = document.createElement('div');
         dropdownInner.className = 'day-dropdown-inner';
 
-        const panelCard = document.createElement('div');
-        panelCard.className = `rounded-3xl ${day.softBg} border ${day.borderColor} p-4 sm:p-5 space-y-3 shadow-xs`;
+        const cardBox = document.createElement('div');
+        cardBox.className = `bg-white rounded-3xl p-4 sm:p-5 shadow-bubble border ${day.borderTint} space-y-3`;
 
         if (meals.length === 0) {
-          panelCard.innerHTML = `
-            <div class="text-center py-5 px-3">
-              <p class="text-sm font-medium text-slate-500">Nothing planned for ${day.name} yet.</p>
-              <button type="button" data-add-day="${day.key}" class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold ${day.accentBtn} shadow-xs transition-transform active:scale-95">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                <span>Add ${day.name} Meal</span>
-              </button>
-            </div>
+          const emptyMsg = document.createElement('div');
+          emptyMsg.className = 'text-center py-5 px-3';
+          emptyMsg.innerHTML = `
+            <p class="text-sm font-medium text-slate-500">No meals planned for ${day.name} yet.</p>
+            ${!state.editMode ? `<p class="text-xs text-slate-400 mt-1">Tap <strong>Edit Meals</strong> at the top to add one.</p>` : ''}
           `;
+          cardBox.appendChild(emptyMsg);
         } else {
-          // Render Meal Cards inside this day's dropdown
           meals.forEach((meal) => {
-            const hasRecipe = Boolean((meal.ingredients && meal.ingredients.trim()) || (meal.instructions && meal.instructions.trim()));
-            const mealEl = document.createElement('div');
-            mealEl.className = 'bg-white rounded-2xl p-3.5 sm:p-4 shadow-xs border border-slate-200/70 flex items-center gap-3.5 transition-all hover:border-slate-300';
+            const mealRow = document.createElement('div');
+            mealRow.className = 'flex items-center gap-3.5 p-3 rounded-2xl bg-stone-50/90 hover:bg-stone-100/80 border border-stone-200/60 transition-colors';
 
-            const authorBadge = meal.author === 'Husband' ? '👨 Husband' : meal.author === 'Wife' ? '👩 Wife' : '❤️ Both';
+            // Optional Meal Photo Thumbnail
+            if (meal.photo) {
+              const thumb = document.createElement('img');
+              thumb.src = meal.photo;
+              thumb.alt = meal.name;
+              thumb.className = 'w-16 h-16 rounded-2xl object-cover shrink-0 border border-slate-200/80 bg-white';
+              thumb.onerror = function () {
+                this.style.display = 'none';
+              };
+              mealRow.appendChild(thumb);
+            }
 
-            mealEl.innerHTML = `
-              ${meal.photo ? `
-                <img src="${escapeHtml(meal.photo)}" alt="${escapeHtml(meal.name)}" onerror="this.style.display='none'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 border border-slate-100 bg-slate-100 cursor-pointer" data-view-recipe="${day.key}:${meal.id}" />
-              ` : `
-                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${day.softBg} border ${day.borderColor} flex items-center justify-center text-xl shrink-0 cursor-pointer" data-view-recipe="${day.key}:${meal.id}">
-                  🍽️
-                </div>
-              `}
+            // Meal Name & Recipe Action
+            const infoCol = document.createElement('div');
+            infoCol.className = 'flex-1 min-w-0';
 
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-medium text-slate-400">
-                    ${authorBadge}
-                  </span>
-                </div>
+            const titleEl = document.createElement('h3');
+            titleEl.className = 'font-display font-bold text-base text-slate-800 leading-snug break-words';
+            titleEl.textContent = meal.name;
+            infoCol.appendChild(titleEl);
 
-                <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 mt-0.5 leading-snug truncate">
-                  ${escapeHtml(meal.name)}
-                </h3>
+            const hasRecipeDetails = Boolean(
+              (meal.ingredients && meal.ingredients.trim()) ||
+              (meal.instructions && meal.instructions.trim()) ||
+              (meal.sourceUrl && meal.sourceUrl.trim()) ||
+              meal.photo
+            );
 
-                <div class="mt-2 flex items-center gap-2 flex-wrap">
-                  <button type="button" data-view-recipe="${day.key}:${meal.id}" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                    </svg>
-                    <span>${hasRecipe ? 'View Recipe' : 'Details / Add Recipe'}</span>
-                  </button>
-
-                  ${state.editMode ? `
-                    <button type="button" data-edit-meal="${day.key}:${meal.id}" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 transition-colors">
-                      Edit
-                    </button>
-                    <button type="button" data-delete-meal="${day.key}:${meal.id}" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 transition-colors">
-                      Remove
-                    </button>
-                  ` : ''}
-                </div>
-              </div>
+            const recipeBtn = document.createElement('button');
+            recipeBtn.type = 'button';
+            recipeBtn.className = 'mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white px-2.5 py-1 rounded-xl border border-slate-200/90 shadow-2xs transition-colors';
+            recipeBtn.innerHTML = `
+              <span>📖</span>
+              <span>${hasRecipeDetails ? 'View Recipe' : 'Recipe / Notes'}</span>
             `;
+            recipeBtn.addEventListener('click', () => openRecipeViewer(day.key, meal.id));
+            infoCol.appendChild(recipeBtn);
 
-            panelCard.appendChild(mealEl);
+            mealRow.appendChild(infoCol);
+
+            // Edit / Remove Buttons when Edit Mode is Active
+            if (state.editMode) {
+              const actionsCol = document.createElement('div');
+              actionsCol.className = 'flex flex-col sm:flex-row gap-1.5 shrink-0';
+
+              const editBtn = document.createElement('button');
+              editBtn.type = 'button';
+              editBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors';
+              editBtn.textContent = 'Edit';
+              editBtn.addEventListener('click', () => openMealEditor(day.key, meal.id));
+
+              const removeBtn = document.createElement('button');
+              removeBtn.type = 'button';
+              removeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors';
+              removeBtn.textContent = 'Remove';
+              removeBtn.addEventListener('click', () => {
+                state.mealsByDay[day.key] = (state.mealsByDay[day.key] || []).filter(m => m.id !== meal.id);
+                saveMealsToStorage();
+                renderDays();
+                showToast('Meal removed');
+              });
+
+              actionsCol.appendChild(editBtn);
+              actionsCol.appendChild(removeBtn);
+              mealRow.appendChild(actionsCol);
+            }
+
+            cardBox.appendChild(mealRow);
           });
-
-          // Show "+ Add Another Meal" button at bottom of dropdown (always visible in Edit Mode, or subtle quick-add)
-          const addRow = document.createElement('div');
-          addRow.className = 'pt-1 flex justify-end';
-          addRow.innerHTML = `
-            <button type="button" data-add-day="${day.key}" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-bold ${state.editMode ? day.accentBtn : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/80'} shadow-xs transition-all active:scale-95">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-              <span>Add Meal to ${day.name}</span>
-            </button>
-          `;
-          panelCard.appendChild(addRow);
         }
 
-        dropdownInner.appendChild(panelCard);
-        dropdownOuter.appendChild(dropdownInner);
-        dayWrapper.appendChild(dropdownOuter);
-        daysContainer.appendChild(dayWrapper);
-      });
+        // "+ Add Meal" Button inside the day drawer when Edit Mode is active
+        if (state.editMode) {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = `w-full py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-98 ${day.accentBtn}`;
+          addBtn.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            <span>Add Meal to ${day.name}</span>
+          `;
+          addBtn.addEventListener('click', () => openMealEditor(day.key, null));
+          cardBox.appendChild(addBtn);
+        }
 
-      attachDynamicCardListeners();
-    }
+        dropdownInner.appendChild(cardBox);
+        dropdown.appendChild(dropdownInner);
 
-    function attachDynamicCardListeners() {
-      // Add meal buttons
-      document.querySelectorAll('[data-add-day]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openMealEditor(btn.getAttribute('data-add-day'), null);
-        });
-      });
-
-      // View recipe buttons / thumbnails
-      document.querySelectorAll('[data-view-recipe]').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const [dayKey, mealId] = el.getAttribute('data-view-recipe').split(':');
-          openRecipeViewer(dayKey, mealId);
-        });
-      });
-
-      // Edit meal buttons
-      document.querySelectorAll('[data-edit-meal]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const [dayKey, mealId] = btn.getAttribute('data-edit-meal').split(':');
-          openMealEditor(dayKey, mealId);
-        });
-      });
-
-      // Delete meal buttons
-      document.querySelectorAll('[data-delete-meal]').forEach((btn) => {
-        btn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          const [dayKey, mealId] = btn.getAttribute('data-delete-meal').split(':');
-          state.mealsByDay[dayKey] = (state.mealsByDay[dayKey] || []).filter(m => m.id !== mealId);
-          renderDays();
-          showToast('Meal removed');
-          await persistMealsToCloud();
-        });
+        section.appendChild(headerBtn);
+        section.appendChild(dropdown);
+        daysContainer.appendChild(section);
       });
     }
 
     // =========================================================
-    // 4. TOP EDIT MODE TOGGLE
+    // 4. EDIT MODE TOGGLE
     // =========================================================
     const editToggleBtn = document.getElementById('editToggleBtn');
     const editBtnText = document.getElementById('editBtnText');
@@ -954,12 +669,12 @@
     function setEditMode(enabled) {
       state.editMode = enabled;
       if (enabled) {
-        editToggleBtn.className = 'px-4 py-2.5 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all duration-200 shadow-sm active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700';
-        editBtnText.textContent = 'Done';
+        editToggleBtn.className = 'px-4 py-2.5 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all duration-200 shadow-sm active:scale-95 shrink-0 bg-amber-500 text-white hover:bg-amber-600';
+        editBtnText.textContent = 'Done Editing';
         editBanner.classList.remove('hidden');
       } else {
-        editToggleBtn.className = 'px-4 py-2.5 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all duration-200 shadow-sm active:scale-95 bg-slate-900 text-white hover:bg-slate-800';
-        editBtnText.textContent = 'Edit';
+        editToggleBtn.className = 'px-4 py-2.5 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all duration-200 shadow-sm active:scale-95 shrink-0 bg-slate-900 text-white hover:bg-slate-800';
+        editBtnText.textContent = 'Edit Meals';
         editBanner.classList.add('hidden');
       }
       renderDays();
@@ -969,14 +684,106 @@
     doneBannerBtn.addEventListener('click', () => setEditMode(false));
 
     // =========================================================
-    // 5. ADD / EDIT MEAL MODAL & IMAGE COMPRESSION
+    // 5. ADD / EDIT MEAL MODAL, LINK AUTO-FILL & IMAGE COMPRESSION
     // =========================================================
     const mealEditorModal = document.getElementById('mealEditorModal');
     const mealForm = document.getElementById('mealForm');
     const mealPhotoFile = document.getElementById('mealPhotoFile');
     const mealPhotoUrlInput = document.getElementById('mealPhotoUrlInput');
+    const recipeSourceUrlInput = document.getElementById('recipeSourceUrlInput');
+    const fetchRecipeLinkBtn = document.getElementById('fetchRecipeLinkBtn');
+    const recipeFetchStatus = document.getElementById('recipeFetchStatus');
     const photoPreviewBox = document.getElementById('photoPreviewBox');
     const photoPreviewImg = document.getElementById('photoPreviewImg');
+
+    function setRecipeFetchStatus(msg, tone = 'neutral') {
+      recipeFetchStatus.textContent = msg || '';
+      if (tone === 'success') {
+        recipeFetchStatus.className = 'text-[11px] font-semibold text-emerald-700';
+      } else if (tone === 'error') {
+        recipeFetchStatus.className = 'text-[11px] font-semibold text-rose-700';
+      } else {
+        recipeFetchStatus.className = 'text-[11px] font-medium text-slate-500';
+      }
+    }
+
+    function showPhotoPreview(src) {
+      if (!src) {
+        hidePhotoPreview();
+        return;
+      }
+      photoPreviewImg.src = src;
+      photoPreviewBox.classList.remove('hidden');
+    }
+
+    function hidePhotoPreview() {
+      photoPreviewImg.src = '';
+      photoPreviewBox.classList.add('hidden');
+    }
+
+    // Compress uploaded image file via Canvas so localStorage stays lightweight
+    function compressImageFile(file, maxDimension = 720, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    mealPhotoFile.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressedDataUrl = await compressImageFile(file);
+        state.uploadedPhotoDataUrl = compressedDataUrl;
+        mealPhotoUrlInput.value = '';
+        showPhotoPreview(compressedDataUrl);
+      } catch (err) {
+        console.error('Image compression error:', err);
+        showToast('Could not process that image');
+      }
+    });
+
+    mealPhotoUrlInput.addEventListener('input', () => {
+      const urlVal = mealPhotoUrlInput.value.trim();
+      if (urlVal) {
+        state.uploadedPhotoDataUrl = '';
+        mealPhotoFile.value = '';
+        showPhotoPreview(urlVal);
+      } else if (!state.uploadedPhotoDataUrl) {
+        hidePhotoPreview();
+      }
+    });
+
+    document.getElementById('removePhotoBtn').addEventListener('click', () => {
+      state.uploadedPhotoDataUrl = '';
+      mealPhotoFile.value = '';
+      mealPhotoUrlInput.value = '';
+      hidePhotoPreview();
+    });
 
     function openMealEditor(dayKey, mealId = null) {
       const dayCfg = DAYS_CONFIG.find(d => d.key === dayKey);
@@ -986,13 +793,14 @@
 
       state.uploadedPhotoDataUrl = '';
       mealPhotoFile.value = '';
+      setRecipeFetchStatus('');
 
       if (mealId) {
         const meal = (state.mealsByDay[dayKey] || []).find(m => m.id === mealId);
         if (meal) {
           document.getElementById('editorModalTitle').textContent = 'Edit Meal';
           document.getElementById('mealNameInput').value = meal.name || '';
-          selectAuthor(meal.author || 'Both');
+          recipeSourceUrlInput.value = meal.sourceUrl || '';
           document.getElementById('mealIngredientsInput').value = meal.ingredients || '';
           document.getElementById('mealInstructionsInput').value = meal.instructions || '';
 
@@ -1012,7 +820,7 @@
       } else {
         document.getElementById('editorModalTitle').textContent = `Add Meal to ${dayCfg ? dayCfg.name : ''}`;
         document.getElementById('mealNameInput').value = '';
-        selectAuthor('Both');
+        recipeSourceUrlInput.value = '';
         document.getElementById('mealIngredientsInput').value = '';
         document.getElementById('mealInstructionsInput').value = '';
         mealPhotoUrlInput.value = '';
@@ -1031,77 +839,332 @@
     document.getElementById('closeEditorModalBtn').addEventListener('click', closeMealEditor);
     document.getElementById('cancelEditorBtn').addEventListener('click', closeMealEditor);
 
-    // Author pill selector
-    function selectAuthor(author) {
-      document.getElementById('mealAuthorInput').value = author;
-      document.querySelectorAll('.author-btn').forEach((btn) => {
-        if (btn.getAttribute('data-author') === author) {
-          btn.className = 'author-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold border-2 border-slate-900 bg-slate-900 text-white';
-        } else {
-          btn.className = 'author-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50';
+    // Fetch raw HTML or readable text through public CORS-friendly proxies
+    async function fetchRecipePageContent(targetUrl) {
+      const encoded = encodeURIComponent(targetUrl);
+      const proxies = [
+        async () => {
+          const res = await fetch(`https://api.allorigins.win/raw?url=${encoded}`);
+          if (!res.ok) throw new Error('AllOrigins raw failed');
+          const text = await res.text();
+          if (!text || text.length < 100) throw new Error('Empty response');
+          return { kind: 'html', content: text };
+        },
+        async () => {
+          const res = await fetch(`https://api.allorigins.win/get?url=${encoded}`);
+          if (!res.ok) throw new Error('AllOrigins get failed');
+          const data = await res.json();
+          if (!data || !data.contents || data.contents.length < 100) throw new Error('Missing contents');
+          return { kind: 'html', content: data.contents };
+        },
+        async () => {
+          const res = await fetch(`https://corsproxy.io/?${encoded}`);
+          if (!res.ok) throw new Error('CORSproxy failed');
+          const text = await res.text();
+          if (!text || text.length < 100) throw new Error('Empty proxy response');
+          return { kind: 'html', content: text };
+        },
+        async () => {
+          const cleanUrl = targetUrl.replace(/^https?:\/\//i, '');
+          const res = await fetch(`https://r.jina.ai/http://${cleanUrl}`, {
+            headers: { 'Accept': 'text/plain' }
+          });
+          if (!res.ok) throw new Error('Jina reader failed');
+          const text = await res.text();
+          if (!text || text.length < 80) throw new Error('Empty reader text');
+          return { kind: 'text', content: text };
         }
-      });
+      ];
+
+      let lastError = new Error('Unable to fetch recipe page');
+      for (const attempt of proxies) {
+        try {
+          return await attempt();
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError;
     }
 
-    document.querySelectorAll('.author-btn').forEach((btn) => {
-      btn.addEventListener('click', () => selectAuthor(btn.getAttribute('data-author')));
-    });
-
-    // Photo handling (compress uploaded file so Firestore document stays lightweight & fast)
-    function showPhotoPreview(src) {
-      photoPreviewImg.src = src;
-      photoPreviewBox.classList.remove('hidden');
+    function decodeHtmlEntities(str) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = String(str || '');
+      return txt.value.trim();
     }
 
-    function hidePhotoPreview() {
-      photoPreviewImg.src = '';
-      photoPreviewBox.classList.add('hidden');
+    function extractImageUrl(imgField, baseUrl) {
+      if (!imgField) return '';
+      let raw = '';
+      if (typeof imgField === 'string') {
+        raw = imgField;
+      } else if (Array.isArray(imgField)) {
+        for (const item of imgField) {
+          const found = extractImageUrl(item, baseUrl);
+          if (found) return found;
+        }
+        return '';
+      } else if (typeof imgField === 'object') {
+        raw = imgField.url || imgField.contentUrl || imgField['@id'] || '';
+      }
+      raw = decodeHtmlEntities(raw);
+      if (!raw) return '';
+      try {
+        return new URL(raw, baseUrl).href;
+      } catch (_) {
+        return raw.startsWith('http') ? raw : '';
+      }
     }
 
-    mealPhotoFile.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    function extractIngredientsList(ingField) {
+      if (!ingField) return [];
+      const arr = Array.isArray(ingField) ? ingField : [ingField];
+      return arr
+        .map((item) => {
+          if (typeof item === 'string') return decodeHtmlEntities(item);
+          if (item && typeof item === 'object') return decodeHtmlEntities(item.text || item.name || '');
+          return '';
+        })
+        .map((line) => line.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    }
 
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 640;
-          const scale = Math.min(1, MAX_WIDTH / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressed = canvas.toDataURL('image/jpeg', 0.72);
-          state.uploadedPhotoDataUrl = compressed;
-          mealPhotoUrlInput.value = '';
-          showPhotoPreview(compressed);
-        };
-        img.src = event.target.result;
+    function extractInstructionSteps(instField) {
+      if (!instField) return [];
+      const steps = [];
+
+      function walk(node, sectionPrefix = '') {
+        if (!node) return;
+        if (typeof node === 'string') {
+          const clean = decodeHtmlEntities(node).replace(/\s+/g, ' ').trim();
+          if (clean) steps.push(sectionPrefix ? `${sectionPrefix}: ${clean}` : clean);
+          return;
+        }
+        if (Array.isArray(node)) {
+          node.forEach((child) => walk(child, sectionPrefix));
+          return;
+        }
+        if (typeof node === 'object') {
+          const typeStr = String(node['@type'] || '').toLowerCase();
+          if (typeStr.includes('howtosection')) {
+            const secName = decodeHtmlEntities(node.name || '').trim();
+            const nextPrefix = secName || sectionPrefix;
+            if (Array.isArray(node.itemListElement)) {
+              node.itemListElement.forEach((el) => walk(el, nextPrefix));
+            } else if (node.text) {
+              walk(node.text, nextPrefix);
+            }
+            return;
+          }
+          const text = decodeHtmlEntities(node.text || node.name || '').replace(/\s+/g, ' ').trim();
+          if (text) {
+            steps.push(sectionPrefix ? `${sectionPrefix}: ${text}` : text);
+          } else if (Array.isArray(node.itemListElement)) {
+            node.itemListElement.forEach((el) => walk(el, sectionPrefix));
+          }
+        }
+      }
+
+      walk(instField, '');
+      return steps;
+    }
+
+    function findRecipeNode(jsonData) {
+      if (!jsonData) return null;
+      if (Array.isArray(jsonData)) {
+        for (const item of jsonData) {
+          const found = findRecipeNode(item);
+          if (found) return found;
+        }
+        return null;
+      }
+      if (typeof jsonData === 'object') {
+        const typeVal = jsonData['@type'];
+        const types = Array.isArray(typeVal) ? typeVal : [typeVal];
+        if (types.some((t) => typeof t === 'string' && t.toLowerCase() === 'recipe')) {
+          return jsonData;
+        }
+        if (jsonData['@graph']) {
+          const foundInGraph = findRecipeNode(jsonData['@graph']);
+          if (foundInGraph) return foundInGraph;
+        }
+        for (const key of Object.keys(jsonData)) {
+          if (key === '@context') continue;
+          const child = jsonData[key];
+          if (child && typeof child === 'object') {
+            const foundChild = findRecipeNode(child);
+            if (foundChild) return foundChild;
+          }
+        }
+      }
+      return null;
+    }
+
+    function parseRecipeFromHtml(htmlString, sourceUrl) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlString, 'text/html');
+
+      let name = '';
+      let photo = '';
+      let ingredients = [];
+      let instructions = [];
+      let matchedJsonLd = false;
+
+      // 1. Parse Schema.org Recipe JSON-LD blocks
+      const scripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
+      for (const scriptEl of scripts) {
+        const rawText = (scriptEl.textContent || '').trim();
+        if (!rawText) continue;
+        try {
+          const parsed = JSON.parse(rawText);
+          const recipeNode = findRecipeNode(parsed);
+          if (recipeNode) {
+            matchedJsonLd = true;
+            name = decodeHtmlEntities(recipeNode.name || '');
+            photo = extractImageUrl(recipeNode.image, sourceUrl);
+            ingredients = extractIngredientsList(recipeNode.recipeIngredient);
+            instructions = extractInstructionSteps(recipeNode.recipeInstructions);
+            break;
+          }
+        } catch (_) {
+          // Continue checking other JSON-LD blocks if one is malformed
+        }
+      }
+
+      // 2. Fallback to OpenGraph / meta tags / HTML headings if fields are missing
+      if (!name) {
+        const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
+        const h1Text = doc.querySelector('h1')?.textContent;
+        const pageTitle = doc.querySelector('title')?.textContent;
+        name = decodeHtmlEntities(ogTitle || h1Text || (pageTitle ? pageTitle.split('|')[0].split('-')[0] : ''));
+      }
+
+      if (!photo) {
+        const ogImage = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+        if (ogImage) {
+          photo = extractImageUrl(ogImage, sourceUrl);
+        }
+      }
+
+      if (ingredients.length === 0) {
+        const ingCandidates = Array.from(doc.querySelectorAll('[class*="ingredient" i], [itemprop="recipeIngredient"] li, [itemprop="recipeIngredient"]'))
+          .map((el) => decodeHtmlEntities(el.textContent || '').replace(/\s+/g, ' ').trim())
+          .filter((txt) => txt.length > 1 && txt.length < 180 && !/ingredients/i.test(txt));
+        ingredients = Array.from(new Set(ingCandidates)).slice(0, 30);
+      }
+
+      if (instructions.length === 0) {
+        const stepCandidates = Array.from(doc.querySelectorAll('[class*="instruction" i] li, [class*="direction" i] li, [itemprop="recipeInstructions"] li, [itemprop="recipeInstructions"] p'))
+          .map((el) => decodeHtmlEntities(el.textContent || '').replace(/\s+/g, ' ').trim())
+          .filter((txt) => txt.length > 8 && txt.length < 1200);
+        instructions = Array.from(new Set(stepCandidates)).slice(0, 25);
+      }
+
+      return {
+        name,
+        photo,
+        ingredientsText: ingredients.length > 0 ? ingredients.map((i) => `• ${i}`).join('\n') : '',
+        instructionsText: instructions.length > 0 ? instructions.map((s, idx) => `${idx + 1}. ${s}`).join('\n') : '',
+        matchedJsonLd
       };
-      reader.readAsDataURL(file);
-    });
+    }
 
-    mealPhotoUrlInput.addEventListener('input', () => {
-      const url = mealPhotoUrlInput.value.trim();
-      if (url) {
-        state.uploadedPhotoDataUrl = '';
-        showPhotoPreview(url);
-      } else if (!state.uploadedPhotoDataUrl) {
-        hidePhotoPreview();
+    function parseRecipeFromReaderText(textContent, sourceUrl) {
+      const lines = String(textContent || '')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      let name = '';
+      const titleLine = lines.find((l) => l.startsWith('Title:')) || lines.find((l) => l.startsWith('# '));
+      if (titleLine) {
+        name = titleLine.replace(/^Title:\s*/i, '').replace(/^#+\s*/, '').split('|')[0].trim();
+      }
+
+      const imgMatch = String(textContent || '').match(/https?:\/\/[^\s)]+\.(?:jpg|jpeg|png|webp)(?:\?[^\s)]*)?/i);
+      const photo = imgMatch ? extractImageUrl(imgMatch[0], sourceUrl) : '';
+
+      return {
+        name,
+        photo,
+        ingredientsText: '',
+        instructionsText: '',
+        matchedJsonLd: false
+      };
+    }
+
+    fetchRecipeLinkBtn.addEventListener('click', async () => {
+      const rawUrl = recipeSourceUrlInput.value.trim();
+      if (!rawUrl) {
+        setRecipeFetchStatus('Paste a recipe URL first', 'error');
+        return;
+      }
+
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`);
+        recipeSourceUrlInput.value = parsedUrl.href;
+      } catch (_) {
+        setRecipeFetchStatus('Please enter a valid web link', 'error');
+        return;
+      }
+
+      fetchRecipeLinkBtn.disabled = true;
+      fetchRecipeLinkBtn.textContent = 'Fetching...';
+      setRecipeFetchStatus('Fetching recipe...', 'neutral');
+
+      try {
+        const fetched = await fetchRecipePageContent(parsedUrl.href);
+        const result = fetched.kind === 'html'
+          ? parseRecipeFromHtml(fetched.content, parsedUrl.href)
+          : parseRecipeFromReaderText(fetched.content, parsedUrl.href);
+
+        let filledCount = 0;
+
+        if (result.name) {
+          document.getElementById('mealNameInput').value = result.name;
+          filledCount++;
+        }
+
+        if (result.photo) {
+          state.uploadedPhotoDataUrl = '';
+          mealPhotoUrlInput.value = result.photo;
+          showPhotoPreview(result.photo);
+          filledCount++;
+        }
+
+        if (result.ingredientsText) {
+          document.getElementById('mealIngredientsInput').value = result.ingredientsText;
+          filledCount++;
+        }
+
+        if (result.instructionsText) {
+          document.getElementById('mealInstructionsInput').value = result.instructionsText;
+          filledCount++;
+        }
+
+        if (filledCount > 0) {
+          setRecipeFetchStatus(
+            result.matchedJsonLd ? 'Auto-filled from recipe data!' : 'Auto-filled available details',
+            'success'
+          );
+          showToast('Recipe details filled from link!');
+        } else {
+          setRecipeFetchStatus('Link saved — enter details manually', 'error');
+          showToast('Could not extract recipe fields; link is saved.');
+        }
+      } catch (err) {
+        console.warn('Recipe link fetch failed:', err);
+        setRecipeFetchStatus('Site blocked auto-fetch — link saved', 'error');
+        showToast('Couldn’t auto-fill from that link; you can fill it in manually.');
+      } finally {
+        fetchRecipeLinkBtn.disabled = false;
+        fetchRecipeLinkBtn.textContent = 'Fetch Link';
       }
     });
 
-    document.getElementById('removePhotoBtn').addEventListener('click', () => {
-      state.uploadedPhotoDataUrl = '';
-      mealPhotoUrlInput.value = '';
-      mealPhotoFile.value = '';
-      hidePhotoPreview();
-    });
-
     // Save Meal Form Submission
-    mealForm.addEventListener('submit', async (e) => {
+    mealForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const dayKey = document.getElementById('editDayKey').value;
       const mealId = document.getElementById('editMealId').value;
@@ -1109,12 +1172,13 @@
       if (!name) return;
 
       const photoFinal = state.uploadedPhotoDataUrl || mealPhotoUrlInput.value.trim() || '';
+      const sourceUrlFinal = recipeSourceUrlInput.value.trim() || '';
 
       const mealPayload = {
         id: mealId || `meal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         name,
-        author: document.getElementById('mealAuthorInput').value,
         photo: photoFinal,
+        sourceUrl: sourceUrlFinal,
         ingredients: document.getElementById('mealIngredientsInput').value.trim(),
         instructions: document.getElementById('mealInstructionsInput').value.trim()
       };
@@ -1133,13 +1197,13 @@
         showToast('Meal updated!');
       } else {
         state.mealsByDay[dayKey].push(mealPayload);
-        state.openDays[dayKey] = true; // Keep that day open so user sees their new meal
+        state.openDays[dayKey] = true;
         showToast('Meal added!');
       }
 
+      saveMealsToStorage();
       closeMealEditor();
       renderDays();
-      await persistMealsToCloud();
     });
 
     // =========================================================
@@ -1155,7 +1219,6 @@
       state.activeRecipe = { dayKey, mealId };
 
       document.getElementById('recipeDayTag').textContent = dayCfg ? dayCfg.name : dayKey;
-      document.getElementById('recipeAuthorTag').textContent = `Added by ${meal.author || 'Both'}`;
       document.getElementById('recipeModalTitle').textContent = meal.name;
 
       document.getElementById('recipeIngredientsText').textContent =
@@ -1167,6 +1230,17 @@
         meal.instructions && meal.instructions.trim()
           ? meal.instructions
           : 'No cooking steps added yet. Tap "Edit Meal / Recipe" below to write your recipe!';
+
+      const sourceRow = document.getElementById('recipeSourceLinkRow');
+      const sourceAnchor = document.getElementById('recipeSourceLinkAnchor');
+      if (meal.sourceUrl && /^https?:\/\//i.test(meal.sourceUrl.trim())) {
+        sourceAnchor.href = meal.sourceUrl.trim();
+        sourceAnchor.textContent = meal.sourceUrl.trim();
+        sourceRow.classList.remove('hidden');
+      } else {
+        sourceAnchor.href = '#';
+        sourceRow.classList.add('hidden');
+      }
 
       const photoWrapper = document.getElementById('recipePhotoWrapper');
       const closeInlineBtn = document.getElementById('closeRecipeInlineBtn');
@@ -1200,49 +1274,7 @@
     });
 
     // =========================================================
-    // 7. HOUSEHOLD SYNC / SHARE ROOM MODAL
-    // =========================================================
-    const householdModal = document.getElementById('householdModal');
-
-    document.getElementById('householdBtn').addEventListener('click', () => {
-      householdModal.classList.remove('hidden');
-      householdModal.classList.add('flex');
-    });
-
-    document.getElementById('closeHouseholdBtn').addEventListener('click', () => {
-      householdModal.classList.add('hidden');
-      householdModal.classList.remove('flex');
-    });
-
-    document.getElementById('switchRoomBtn').addEventListener('click', () => {
-      const cleaned = document.getElementById('roomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9-_]/g, '');
-      if (!cleaned) {
-        showToast('Please enter a valid room code');
-        return;
-      }
-      state.roomCode = cleaned;
-      window.location.hash = cleaned;
-      try { window.history.replaceState(null, '', `${window.location.pathname}?room=${encodeURIComponent(cleaned)}`); } catch (_) {}
-      setupAppIconAndManifest();
-      subscribeToHouseholdRoom(cleaned);
-      householdModal.classList.add('hidden');
-      householdModal.classList.remove('flex');
-      showToast(`Connected to ${cleaned}`);
-    });
-
-    document.getElementById('copyInviteLinkBtn').addEventListener('click', () => {
-      const shareUrl = `${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(state.roomCode)}`;
-      const tempInput = document.createElement('input');
-      tempInput.value = shareUrl;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Invite link copied! Send it to your wife.');
-    });
-
-    // =========================================================
-    // 8. HELPERS & INITIAL BOOT
+    // 7. HELPERS & INITIAL BOOT
     // =========================================================
     let toastTimer = null;
     function showToast(message) {
@@ -1258,17 +1290,8 @@
       }, 2500);
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
     // Close modals when clicking backdrop
-    [mealEditorModal, recipeModal, householdModal].forEach((modal) => {
+    [mealEditorModal, recipeModal].forEach((modal) => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
           modal.classList.add('hidden');
@@ -1277,10 +1300,9 @@
       });
     });
 
-    // Initial Render & Firebase Boot
+    // Initial Render
     setupAppIconAndManifest();
     renderDays();
-    initFirebase();
   </script>
 </body>
 </html>
